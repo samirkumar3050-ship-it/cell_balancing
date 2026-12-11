@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cell Balancing Control Strategies (Active and Passive) Monitoring | Virtual Labs</title>
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <!-- ==================== VIRTUAL LABS HEADER (MATCHING PORTAL TEMPLATE) ==================== -->
+  <header class="vl-header">
+    <div class="vl-header-inner">
+      <button id="mobileMenuBtn" type="button" class="vl-hamburger" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="#aim" class="vl-brand" id="brandHomeLink">
+        <!-- Virtual Labs Logo Emblem -->
+        <svg class="vl-logo-svg" viewBox="0 0 185 52" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Virtual Labs Logo">
+          <!-- Beaker / Flask with Gears -->
+          <g transform="translate(4, 3)">
+            <rect x="2" y="10" width="40" height="32" rx="6" fill="#ffffff" stroke="#8dc63f" stroke-width="2.5"/>
+            <path d="M15 2 H29 M18 2 V12 L10 31 C9 33.5 10.8 36 13.5 36 H30.5 C33.2 36 35 33.5 34 31 L26 12 V2" fill="#e8f5e9" stroke="#5b9bd5" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M12.5 27 H31.5 L33.5 31.5 C34 33 32.8 35 30.8 35 H13.2 C11.2 35 10 33 10.5 31.5 Z" fill="#8dc63f"/>
+            <circle cx="20" cy="24" r="4.2" fill="none" stroke="#2c6e91" stroke-width="1.8" stroke-dasharray="2 1.2"/>
+            <circle cx="26.5" cy="30" r="2.8" fill="#ffffff" stroke="#2c6e91" stroke-width="1.4"/>
+          </g>
+          <!-- Virtual Labs Wordmark -->
+          <text x="52" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#2c7fb8">Virtual</text>
+          <text x="52" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#8dc63f">Labs</text>
+          <text x="102" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" fill="#64748b"></text>
+        </svg>
+        <div class="vl-brand-tagline">An MoE Govt of India Initiative</div>
+      </a>
+
+      <div class="vl-header-right">
+        <span class="vl-exp-badge">BMS Experiment</span>
+        <button type="button" class="vl-quick-sim-btn" data-nav-target="simulation">Go to Simulation</button>
+      </div>
+    </div>
+    <div class="vl-orange-bar"></div>
+  </header>
+
+  <!-- ==================== BREADCRUMB BAR ==================== -->
+  <div class="vl-breadcrumb-bar">
+    <nav class="vl-breadcrumb" aria-label="Breadcrumb">
+      <a href="#aim" data-nav-target="aim">Electrical Engineering</a>
+      <span class="vl-crumb-sep">&rsaquo;</span>
+      <a href="#theory" data-nav-target="theory">Battery Management Systems</a>
+      <span class="vl-crumb-sep">&rsaquo;</span>
+      <a href="#simulation" data-nav-target="simulation">Experiments</a>
+      <span class="vl-crumb-sep">&rsaquo;</span>
+      <span id="breadcrumbCurrent" class="vl-crumb-current">Aim</span>
+    </nav>
+  </div>
+
+  <!-- ==================== MAIN WORKSPACE (SIDEBAR + CONTENT) ==================== -->
+  <div class="vl-layout">
+    <div id="sidebarBackdrop" class="vl-backdrop hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="leftSidebar" class="vl-sidebar" aria-label="Experiment Sections">
+      <ul class="vl-nav-list" id="sidebarNavList">
+        <li><button type="button" class="vl-nav-item active" data-section="aim">Aim</button></li>
+        <li><button type="button" class="vl-nav-item" data-section="theory">Theory</button></li>
+        <li><button type="button" class="vl-nav-item" data-section="pretest">Pretest</button></li>
+        <li><button type="button" class="vl-nav-item" data-section="procedure">Procedure</button></li>
+        <li><button type="button" class="vl-nav-item" data-section="simulation">Simulation</button></li>
+        <li><button type="button" class="vl-nav-item" data-section="posttest">Posttest</button></li>
+        <li><button type="button" class="vl-nav-item" data-section="references">References</button></li>
+        <li><button type="button" class="vl-nav-item" data-section="feedback">Feedback</button></li>
+      </ul>
+
+      <div class="vl-progress-box">
+        <div class="vl-progress-head">
+          <span>Module Progress</span>
+          <strong id="labProgressPercent">13%</strong>
+        </div>
+        <div class="vl-progress-track">
+          <div id="labProgressBar" class="vl-progress-fill" style="width: 13%;"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Right Content -->
+    <main class="vl-main">
+      <div class="vl-page-title-wrap">
+        <h1 class="vl-page-title">Cell Balancing Control Strategies (Active and Passive) Monitoring</h1>
+        <div class="vl-title-rule"></div>
+      </div>
+
+      <!-- ==================== 1. AIM ==================== -->
+      <section id="section-aim" class="vl-section">
+        <p class="vl-lead">
+          To design, assemble, and monitor <strong>Passive</strong> and <strong>Active Cell Balancing Control Strategies</strong> for a series-connected multi-cell Lithium-ion battery pack, and to analyze voltage equalization, energy loss, thermal behavior, and balancing efficiency.
+        </p>
+
+        <div class="vl-callout-box">
+          <h3>Learning Objectives</h3>
+          <ul class="vl-list">
+            <li>Understand why individual cells in a series battery string (4S pack) develop voltage and State of Charge (SOC) imbalances.</li>
+            <li>Arrange and wire the laboratory testbench equipment step-by-step in a 2D interactive environment (Battery Pack, BMS Controller, Bleed Resistor Bank, Active Transfer Module, and Telemetry Monitors).</li>
+            <li>Simulate and monitor <strong>Passive Balancing</strong> (switched bleed resistor dissipation) and observe heat loss and downward voltage convergence.</li>
+            <li>Simulate and monitor <strong>Active Balancing</strong> (non-dissipative charge shuttle / DC-DC transfer) and observe bidirectional energy conservation.</li>
+            <li>Compare convergence time, final voltage spread (&Delta;V), energy wasted, and efficiency between both strategies.</li>
+          </ul>
+        </div>
+
+        <div class="vl-card-grid">
+          <div class="vl-info-card">
+            <h4>Battery Pack Configuration</h4>
+            <p>4-Cell Series (4S) Li-Ion Pack (2.80 V &ndash; 4.20 V per cell) with programmable initial cell imbalance.</p>
+          </div>
+          <div class="vl-info-card">
+            <h4>Control Strategies</h4>
+            <p>Passive Switched Bleed Resistors vs. Active Bidirectional DC-DC / Switched-Capacitor Transfer (&eta; = 90%).</p>
+          </div>
+          <div class="vl-info-card">
+            <h4>Hands-On 2D Lab Setup</h4>
+            <p>Interactive equipment lineup where the learner arranges each instrument and connects circuit leads following guided instructions.</p>
+          </div>
+        </div>
+
+        <div class="vl-section-footer">
+          <span></span>
+          <button type="button" class="vl-btn vl-btn-primary" data-nav-target="theory">Next: Theory &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== 2. THEORY ==================== -->
+      <section id="section-theory" class="vl-section hidden">
+        <h2>1. Why is Cell Balancing Required?</h2>
+        <p>
+          In Electric Vehicles (EVs), solar Battery Energy Storage Systems (BESS), and portable electronics, multiple Lithium-ion cells are connected in <strong>series</strong> to achieve higher pack voltage. Although every cell in a series string carries the exact same charge/discharge current, minor manufacturing tolerances in internal resistance, capacity, self-discharge rate, and local temperature cause cell voltages to drift apart over repeated cycles.
+        </p>
+        <p>
+          Without cell balancing, usable pack capacity is limited by the <strong>weakest cell</strong>: during charging, the highest-voltage cell reaches <code>4.20 V</code> first and forces the Battery Management System (BMS) to stop charging early; during discharging, the lowest-voltage cell hits the cutoff voltage first and forces the load to disconnect while usable charge remains stranded in the stronger cells.
+        </p>
+
+        <!-- 2D Diagram 1: Unbalanced vs Balanced -->
+        <div class="vl-figure-card">
+          <div class="vl-figure-title">Figure 1: Effect of Cell Imbalance vs. Balanced Operation in a 4S Pack</div>
+          <svg class="vl-diagram-svg" viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="356" height="194" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="186" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#003366">Unbalanced 4S Pack (Capacity Stranded)</text>
+            <!-- 4 unbalanced cells -->
+            <rect x="38" y="55" width="54" height="106" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+            <rect x="55" y="49" width="20" height="6" fill="#475569"/>
+            <rect x="41" y="96" width="48" height="62" fill="#38bdf8"/>
+            <text x="65" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">C1: 3.55V</text>
+
+            <rect x="116" y="55" width="54" height="106" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <rect x="133" y="49" width="20" height="6" fill="#dc2626"/>
+            <rect x="119" y="59" width="48" height="99" fill="#ef4444"/>
+            <text x="143" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">C2: 4.20V (Full)</text>
+
+            <rect x="194" y="55" width="54" height="106" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <rect x="211" y="49" width="20" height="6" fill="#d97706"/>
+            <rect x="197" y="132" width="48" height="26" fill="#f59e0b"/>
+            <text x="221" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">C3: 3.05V (Low)</text>
+
+            <rect x="272" y="55" width="54" height="106" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+            <rect x="289" y="49" width="20" height="6" fill="#475569"/>
+            <rect x="275" y="88" width="48" height="70" fill="#38bdf8"/>
+            <text x="299" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">C4: 3.72V</text>
+
+            <!-- Right Panel -->
+            <rect x="396" y="8" width="356" height="194" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="574" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#003366">Balanced 4S Pack (&Delta;V &le; 0.02 V)</text>
+            <g>
+              <rect x="426" y="55" width="54" height="106" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+              <rect x="443" y="49" width="20" height="6" fill="#10b981"/>
+              <rect x="429" y="70" width="48" height="88" fill="#10b981"/>
+              <text x="453" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">C1: 4.10V</text>
+
+              <rect x="504" y="55" width="54" height="106" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+              <rect x="521" y="49" width="20" height="6" fill="#10b981"/>
+              <rect x="507" y="70" width="48" height="88" fill="#10b981"/>
+              <text x="531" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">C2: 4.10V</text>
+
+              <rect x="582" y="55" width="54" height="106" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+              <rect x="599" y="49" width="20" height="6" fill="#10b981"/>
+              <rect x="585" y="70" width="48" height="88" fill="#10b981"/>
+              <text x="609" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">C3: 4.10V</text>
+
+              <rect x="660" y="55" width="54" height="106" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+              <rect x="677" y="49" width="20" height="6" fill="#10b981"/>
+              <rect x="663" y="70" width="48" height="88" fill="#10b981"/>
+              <text x="687" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">C4: 4.10V</text>
+            </g>
+          </svg>
+        </div>
+
+        <h2>2. Passive vs. Active Cell Balancing Topologies</h2>
+        <div class="vl-two-col">
+          <div class="vl-strategy-card passive">
+            <h3>Passive Cell Balancing (Dissipative Bleed)</h3>
+            <p>
+              Uses a controlled MOSFET switch and shunt bleed resistor (<code>R<sub>bleed</sub></code>) in parallel with each cell. Whenever a cell's voltage exceeds the lowest cell by more than the BMS threshold, its MOSFET turns ON and dissipates excess energy as Joule heat:
+            </p>
+            <div class="vl-formula">I<sub>bleed</sub> = (V<sub>cell</sub> &minus; V<sub>min</sub>) / R<sub>bleed</sub> &nbsp;&nbsp;|&nbsp;&nbsp; P<sub>loss</sub> = I<sub>bleed</sub><sup>2</sup> &middot; R<sub>bleed</sub></div>
+            <ul class="vl-list">
+              <li><strong>Convergence Target:</strong> All higher cells bleed down toward <code>V<sub>min</sub></code>.</li>
+              <li><strong>Advantages:</strong> Low cost, simple PCB layout, minimal control complexity.</li>
+              <li><strong>Limitations:</strong> 0% energy recovery (100% of removed energy becomes heat), slow balancing current (50&ndash;250 mA), thermal stress.</li>
+            </ul>
+          </div>
+
+          <div class="vl-strategy-card active">
+            <h3>Active Cell Balancing (Non-Dissipative Transfer)</h3>
+            <p>
+              Uses switched capacitors, inductors, or bidirectional DC-DC converters controlled via PWM by the BMS to transfer charge directly from the highest-voltage cell (Donor) into the lowest-voltage cell (Recipient):
+            </p>
+            <div class="vl-formula">E<sub>delivered</sub> = &eta; &middot; E<sub>donor</sub> &nbsp;&nbsp;(&eta; &approx; 88% &ndash; 95%)</div>
+            <ul class="vl-list">
+              <li><strong>Convergence Target:</strong> Pack converges near the initial average cell voltage <code>V<sub>avg</sub></code>.</li>
+              <li><strong>Advantages:</strong> High efficiency (~90%), negligible heat generation, faster equalization, extends usable pack runtime.</li>
+              <li><strong>Limitations:</strong> Higher BOM cost (magnetic inductors, transformers, gate drivers) and complex switching control.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>3. Technical Comparison Matrix</h2>
+        <div class="vl-table-wrap">
+          <table class="vl-table">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Passive Cell Balancing</th>
+                <th>Active Cell Balancing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Operating Principle</strong></td>
+                <td>Dissipates excess charge of high cells as heat via bleed resistors</td>
+                <td>Transfers excess charge from high cells to low cells via DC-DC / reactive stage</td>
+              </tr>
+              <tr>
+                <td><strong>Energy Efficiency</strong></td>
+                <td>Low (100% of bled energy wasted as heat)</td>
+                <td>High (typically 85% &ndash; 95% energy conserved)</td>
+              </tr>
+              <tr>
+                <td><strong>Heat Generation</strong></td>
+                <td>High (requires PCB thermal management)</td>
+                <td>Very Low (minor switching &amp; conduction losses only)</td>
+              </tr>
+              <tr>
+                <td><strong>Balancing Speed</strong></td>
+                <td>Slow (limited by resistor wattage)</td>
+                <td>Fast (supports higher balancing currents)</td>
+              </tr>
+              <tr>
+                <td><strong>Typical Applications</strong></td>
+                <td>Laptops, power tools, e-bikes, low-cost packs</td>
+                <td>Electric Vehicles (EVs), grid BESS, aerospace battery systems</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="vl-section-footer">
+          <button type="button" class="vl-btn vl-btn-secondary" data-nav-target="aim">&larr; Previous: Aim</button>
+          <button type="button" class="vl-btn vl-btn-primary" data-nav-target="pretest">Next: Pretest &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== 3. PRETEST (10 QUESTIONS) ==================== -->
+      <section id="section-pretest" class="vl-section hidden">
+        <div class="vl-quiz-header">
+          <div>
+            <h2>Pretest (Diagnostic Quiz)</h2>
+            <p>Answer all <strong>10 multiple-choice questions</strong> to verify your foundational understanding before entering the 2D simulation lab.</p>
+          </div>
+          <span class="vl-badge-pill">10 Questions</span>
+        </div>
+
+        <div id="pretestScoreBanner" class="vl-score-banner hidden">
+          <div>
+            <strong>Pretest Score Summary</strong>
+            <p id="pretestScoreText"></p>
+          </div>
+          <div id="pretestScoreBadge" class="vl-score-badge">0 / 10</div>
+        </div>
+
+        <form id="pretestForm" class="vl-quiz-form"></form>
+
+        <div class="vl-quiz-actions">
+          <button type="button" id="submitPretestBtn" class="vl-btn vl-btn-orange">Submit Pretest</button>
+          <button type="button" id="resetPretestBtn" class="vl-btn vl-btn-secondary">Reset Answers</button>
+        </div>
+
+        <div class="vl-section-footer">
+          <button type="button" class="vl-btn vl-btn-secondary" data-nav-target="theory">&larr; Previous: Theory</button>
+          <button type="button" class="vl-btn vl-btn-primary" data-nav-target="procedure">Next: Procedure &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== 4. PROCEDURE ==================== -->
+      <section id="section-procedure" class="vl-section hidden">
+        <h2>Experimental Procedure (2D Equipment Setup &amp; Monitoring)</h2>
+        <p>
+          Follow these instructions carefully when working inside the <strong>Simulation</strong> module. All laboratory equipment starts arranged in a single horizontal line in the Equipment Tray, and you must assemble the experiment step-by-step on the 2D workbench:
+        </p>
+
+        <ol class="vl-step-list">
+          <li><strong>Step 1 &mdash; Place 4S Li-Ion Battery Pack:</strong> Drag (or click) the <em>4S Li-Ion Battery Pack</em> from the equipment line and place it into <em>Slot 1 (Battery Holder Bay)</em> on the 2D workbench.</li>
+          <li><strong>Step 2 &mdash; Mount BMS Controller Unit:</strong> Pick the <em>BMS Controller Unit</em> from the equipment line and mount it into <em>Slot 2 (Central BMS Control Bay)</em>.</li>
+          <li><strong>Step 3 &mdash; Place Passive Bleed Resistor Bank:</strong> Place the <em>Passive Bleed Resistor Bank</em> into <em>Slot 3 (Passive Shunt Bay)</em>.</li>
+          <li><strong>Step 4 &mdash; Place Active Balancing Module:</strong> Place the <em>Active Balancing Module (DC-DC Shuttle)</em> into <em>Slot 4 (Active Transfer Bay)</em>.</li>
+          <li><strong>Step 5 &mdash; Connect Digital Voltage Monitor:</strong> Place the <em>Digital Voltage Monitor</em> into <em>Slot 5 (Voltage Telemetry Bay)</em> to inspect per-cell voltages and &Delta;V.</li>
+          <li><strong>Step 6 &mdash; Connect Thermal &amp; Power Meter:</strong> Place the <em>Thermal &amp; Power Loss Meter</em> into <em>Slot 6 (Thermal Monitoring Bay)</em>.</li>
+          <li><strong>Step 7 &mdash; Wire Circuit Terminals:</strong> Select <em>Connecting Leads</em> in the equipment line and click the highlighted terminal pairs in order to wire the Battery Pack, BMS Controller, Passive Bank, Active Module, and Monitors.</li>
+          <li><strong>Step 8 &mdash; Configure Voltages &amp; Run Monitoring:</strong> Set initial cell voltages (2.80 V &ndash; 4.20 V) or load a preset, choose <em>Passive Balancing</em>, <em>Active Balancing</em>, or <em>Compare Both</em>, and click <strong>Start Monitoring</strong> to observe live 2D current flow, heat/energy transfer animation, real-time graphs, and the observation report.</li>
+        </ol>
+
+        <div class="vl-section-footer">
+          <button type="button" class="vl-btn vl-btn-secondary" data-nav-target="pretest">&larr; Previous: Pretest</button>
+          <button type="button" class="vl-btn vl-btn-orange" data-nav-target="simulation">Open 2D Simulation &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== 5. SIMULATION (2D GUIDED ARRANGEMENT + MONITORING) ==================== -->
+      <section id="section-simulation" class="vl-section hidden">
+        <!-- Guided Step-by-Step Instruction Banner -->
+        <div id="simInstructionBar" class="sim-instruction-bar">
+          <div class="sim-inst-left">
+            <span id="simStepBadge" class="sim-step-badge">STEP 1 OF 8</span>
+            <div>
+              <div id="simInstTitle" class="sim-inst-title">Place the 4S Li-Ion Battery Pack on the 2D Workbench</div>
+              <div id="simInstDesc" class="sim-inst-desc">
+                Drag <strong>4S Li-Ion Battery Pack</strong> from the equipment line below (or click it, then click the highlighted <strong>Slot 1</strong>).
+              </div>
+            </div>
+          </div>
+          <div class="sim-inst-right">
+            <div class="sim-setup-progress-wrap">
+              <span id="simSetupProgressText">Setup: 0 / 7</span>
+              <div class="sim-setup-progress-track">
+                <div id="simSetupProgressFill" class="sim-setup-progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+            <button type="button" id="resetSetupBtn" class="vl-btn vl-btn-secondary vl-btn-sm">Reset Setup</button>
+          </div>
+        </div>
+
+        <!-- Inline Feedback Toast inside Simulation -->
+        <div id="simFeedbackBanner" class="sim-feedback-banner hidden"></div>
+
+        <!-- SINGLE-LINE EQUIPMENT RACK ("Sab equipment ek line mai") -->
+        <div class="sim-tray-panel">
+          <div class="sim-tray-header">
+            <span class="sim-tray-title">Laboratory Equipment Lineup (Arrange One by One)</span>
+            <span id="simTrayHint" class="sim-tray-hint">Tip: Drag equipment onto the highlighted workbench slot, or click Equipment &rarr; click Slot.</span>
+          </div>
+          <div id="equipmentLineupRow" class="sim-equipment-line" role="list" aria-label="Laboratory Equipment Lineup">
+            <!-- Populated dynamically by JS in one single horizontal line -->
+          </div>
+        </div>
+
+        <!-- 2D WORKBENCH STAGE -->
+        <div class="sim-workbench-panel">
+          <div class="sim-workbench-header">
+            <div>
+              <strong>2D Cell Balancing Apparatus Workbench</strong>
+              <span id="workbenchStateTag" class="sim-wb-tag">Setup Mode: Arrange Equipment</span>
+            </div>
+            <div id="wiringStepStatus" class="sim-wiring-status hidden">
+              Wire Progress: <strong id="wireCountText">0 / 4</strong>
+            </div>
+          </div>
+
+          <!-- 2D Interactive Canvas (SVG Wires + Positioned 2D Equipment Slots) -->
+          <div id="workbenchCanvas" class="sim-workbench-canvas">
+            <!-- SVG Layer for 2D Wires, Terminals, Animated Current Flow & Energy Packets -->
+            <svg id="workbenchSvg" class="sim-workbench-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff6600" />
+                </marker>
+                <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+                </marker>
+                <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+                </marker>
+              </defs>
+              <!-- Faint 2D PCB Bus Guide Tracks -->
+              <g id="wbGuideTracks"></g>
+              <!-- Placed Wires -->
+              <g id="wbWiresLayer"></g>
+              <!-- Live Animated Current / Energy Flow Particles -->
+              <g id="wbFlowLayer"></g>
+              <!-- Clickable Terminal Pins -->
+              <g id="wbTerminalsLayer"></g>
+            </svg>
+
+            <!-- 6 Workbench Slots (2D HTML/SVG Equipment Bays) -->
+            <div id="wbSlotsLayer" class="sim-wb-slots-layer">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- EXPERIMENT CONTROL & MONITORING PANEL -->
+        <div id="simControlPanel" class="sim-control-panel locked">
+          <div class="sim-control-header">
+            <div>
+              <h3>Control Strategy &amp; Cell Monitoring Parameters</h3>
+              <p id="simControlLockMsg" class="sim-lock-note">Complete equipment arrangement &amp; wiring above to unlock experiment controls.</p>
+            </div>
+            <div class="sim-run-buttons">
+              <button type="button" id="startSimBtn" class="vl-btn vl-btn-green" disabled>Start Monitoring</button>
+              <button type="button" id="pauseSimBtn" class="vl-btn vl-btn-amber" disabled>Pause</button>
+              <button type="button" id="resumeSimBtn" class="vl-btn vl-btn-primary" disabled>Resume</button>
+              <button type="button" id="resetSimRunBtn" class="vl-btn vl-btn-secondary" disabled>Reset Values</button>
+            </div>
+          </div>
+
+          <div class="sim-config-grid">
+            <div class="sim-field">
+              <label for="strategySelect">Control Strategy</label>
+              <select id="strategySelect" disabled>
+                <option value="passive">Passive Balancing (Bleed Resistors)</option>
+                <option value="active">Active Balancing (Energy Shuttle &eta;=90%)</option>
+                <option value="compare">Compare Both (Passive vs. Active)</option>
+              </select>
+            </div>
+
+            <div class="sim-field">
+              <label for="presetSelect">Imbalance Preset</label>
+              <select id="presetSelect" disabled>
+                <option value="moderate" selected>Moderate Imbalance (420 mV)</option>
+                <option value="slight">Slight Imbalance (120 mV)</option>
+                <option value="severe">Severe Imbalance (650 mV)</option>
+                <option value="custom">Custom Cell Voltages</option>
+              </select>
+            </div>
+
+            <div class="sim-field">
+              <label for="thresholdInput">Target &Delta;V Threshold (V)</label>
+              <input type="number" id="thresholdInput" value="0.02" min="0.005" max="0.25" step="0.005" disabled />
+            </div>
+
+            <div class="sim-field">
+              <label for="speedSelect">Simulation Speed</label>
+              <select id="speedSelect" disabled>
+                <option value="slow">Slow (Detailed Inspection)</option>
+                <option value="normal" selected>Normal</option>
+                <option value="fast">Fast</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4 Initial Cell Voltage Inputs -->
+          <div class="sim-cell-inputs-row">
+            <div class="sim-cell-inp">
+              <label for="cellV0">Cell 1 Initial (V)</label>
+              <input type="number" id="cellV0" value="4.12" min="2.80" max="4.20" step="0.01" disabled />
+            </div>
+            <div class="sim-cell-inp">
+              <label for="cellV1">Cell 2 Initial (V)</label>
+              <input type="number" id="cellV1" value="3.86" min="2.80" max="4.20" step="0.01" disabled />
+            </div>
+            <div class="sim-cell-inp">
+              <label for="cellV2">Cell 3 Initial (V)</label>
+              <input type="number" id="cellV2" value="3.70" min="2.80" max="4.20" step="0.01" disabled />
+            </div>
+            <div class="sim-cell-inp">
+              <label for="cellV3">Cell 4 Initial (V)</label>
+              <input type="number" id="cellV3" value="3.98" min="2.80" max="4.20" step="0.01" disabled />
+            </div>
+          </div>
+          <div id="simInputError" class="sim-input-error hidden"></div>
+        </div>
+
+        <!-- LIVE TELEMETRY KPIS -->
+        <div class="sim-kpi-grid">
+          <div class="sim-kpi-card">
+            <span class="sim-kpi-label">Max Cell Voltage</span>
+            <strong id="kpiMaxV" class="sim-kpi-val text-red">4.120 V</strong>
+            <small id="kpiMaxCell">Cell 1</small>
+          </div>
+          <div class="sim-kpi-card">
+            <span class="sim-kpi-label">Min Cell Voltage</span>
+            <strong id="kpiMinV" class="sim-kpi-val text-amber">3.700 V</strong>
+            <small id="kpiMinCell">Cell 3</small>
+          </div>
+          <div class="sim-kpi-card">
+            <span class="sim-kpi-label">Voltage Spread (&Delta;V)</span>
+            <strong id="kpiDeltaV" class="sim-kpi-val text-blue">0.420 V</strong>
+            <small id="kpiTarget">Target &le; 0.020 V</small>
+          </div>
+          <div class="sim-kpi-card">
+            <span class="sim-kpi-label">Balancing Time</span>
+            <strong id="kpiTime" class="sim-kpi-val text-blue">0.0 s</strong>
+            <small id="kpiModeTag">Standby</small>
+          </div>
+          <div class="sim-kpi-card">
+            <span class="sim-kpi-label">Energy Wasted (Heat)</span>
+            <strong id="kpiEnergyLoss" class="sim-kpi-val text-orange">0.000 Wh</strong>
+            <small id="kpiEnergyJ">0.0 J</small>
+          </div>
+          <div class="sim-kpi-card">
+            <span class="sim-kpi-label">Transfer Efficiency</span>
+            <strong id="kpiEff" class="sim-kpi-val text-green">--</strong>
+            <small id="kpiStatusText">Waiting Setup</small>
+          </div>
+        </div>
+
+        <!-- SIDE-BY-SIDE COMPARE CARDS (ONLY VISIBLE WHEN COMPARE MODE IS ACTIVE) -->
+        <div id="compareLiveSection" class="sim-compare-grid hidden">
+          <div class="sim-compare-card passive">
+            <div class="sim-compare-head">
+              <strong>Passive Balancing Track</strong>
+              <span id="cmpPassiveStats">&Delta;V: 0.420 V | Loss: 0.000 Wh</span>
+            </div>
+            <div id="cmpPassiveCells" class="sim-mini-cells-row"></div>
+          </div>
+          <div class="sim-compare-card active">
+            <div class="sim-compare-head">
+              <strong>Active Balancing Track (&eta; = 90%)</strong>
+              <span id="cmpActiveStats">&Delta;V: 0.420 V | Loss: 0.000 Wh</span>
+            </div>
+            <div id="cmpActiveCells" class="sim-mini-cells-row"></div>
+          </div>
+        </div>
+
+        <!-- 2D REAL-TIME CHARTS (CUSTOM OFFLINE CANVAS 2D) -->
+        <div class="sim-charts-grid">
+          <div class="sim-chart-card">
+            <h4>1. Individual Cell Voltages vs. Time (V)</h4>
+            <canvas id="chartVoltages" width="460" height="230"></canvas>
+          </div>
+          <div class="sim-chart-card">
+            <h4>2. Voltage Imbalance (&Delta;V) vs. Time (V)</h4>
+            <canvas id="chartDeltaV" width="460" height="230"></canvas>
+          </div>
+          <div class="sim-chart-card">
+            <h4>3. Energy Loss vs. Useful Energy Transferred (Wh)</h4>
+            <canvas id="chartEnergy" width="460" height="230"></canvas>
+          </div>
+        </div>
+
+        <!-- OBSERVATION TABLE & AUTO REPORT -->
+        <div class="sim-report-card">
+          <div class="sim-report-head">
+            <h3>Observation Table &amp; Monitoring Report</h3>
+            <span id="reportStatusPill" class="vl-badge-pill">Live Data</span>
+          </div>
+          <div class="vl-table-wrap">
+            <table class="vl-table">
+              <thead>
+                <tr id="obsTableHead">
+                  <th>Cell #</th>
+                  <th>Initial Voltage (V)</th>
+                  <th>Current / Final Voltage (V)</th>
+                  <th>Net Change (&Delta;V)</th>
+                  <th>State of Charge (%)</th>
+                  <th>Cell Status</th>
+                </tr>
+              </thead>
+              <tbody id="obsTableBody"></tbody>
+            </table>
+          </div>
+          <p id="obsSummaryText" class="sim-obs-summary">
+            Arrange the 6 instruments and connect the leads on the 2D workbench, then run Passive or Active balancing to record observations.
+          </p>
+        </div>
+
+        <div class="vl-section-footer">
+          <button type="button" class="vl-btn vl-btn-secondary" data-nav-target="procedure">&larr; Previous: Procedure</button>
+          <button type="button" class="vl-btn vl-btn-primary" data-nav-target="posttest">Next: Posttest &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== 6. POSTTEST (10 QUESTIONS) ==================== -->
+      <section id="section-posttest" class="vl-section hidden">
+        <div class="vl-quiz-header">
+          <div>
+            <h2>Posttest (Evaluation Quiz)</h2>
+            <p>Test your analytical understanding after completing the 2D Passive and Active cell balancing simulation (<strong>10 questions</strong>).</p>
+          </div>
+          <span class="vl-badge-pill">10 Questions</span>
+        </div>
+
+        <div id="posttestScoreBanner" class="vl-score-banner hidden">
+          <div>
+            <strong>Posttest Evaluation Result</strong>
+            <p id="posttestScoreText"></p>
+          </div>
+          <div id="posttestScoreBadge" class="vl-score-badge">0 / 10</div>
+        </div>
+
+        <form id="posttestForm" class="vl-quiz-form"></form>
+
+        <div class="vl-quiz-actions">
+          <button type="button" id="submitPosttestBtn" class="vl-btn vl-btn-orange">Submit Posttest</button>
+          <button type="button" id="resetPosttestBtn" class="vl-btn vl-btn-secondary">Reset Answers</button>
+        </div>
+
+        <div class="vl-section-footer">
+          <button type="button" class="vl-btn vl-btn-secondary" data-nav-target="simulation">&larr; Previous: Simulation</button>
+          <button type="button" class="vl-btn vl-btn-primary" data-nav-target="references">Next: References &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== 7. REFERENCES ==================== -->
+      <section id="section-references" class="vl-section hidden">
+        <h2>References &amp; Recommended Reading</h2>
+        <p>Refer to the following engineering resources, application notes, and textbooks for further study on Battery Management Systems and Cell Balancing Control Strategies:</p>
+
+        <div class="vl-ref-list">
+          <a class="vl-ref-item" href="https://batteryuniversity.com/article/bu-803a-cell-matching-and-balancing" target="_blank" rel="noopener noreferrer">
+            <strong>Battery University &mdash; BU-803a: Cell Matching and Balancing</strong>
+            <span>Detailed fundamentals of cell voltage drift, series-pack bottlenecks, and balancing techniques.</span>
+          </a>
+          <a class="vl-ref-item" href="https://www.ti.com/lit/an/slua810/slua810.pdf" target="_blank" rel="noopener noreferrer">
+            <strong>Texas Instruments Application Note SLUA810 &mdash; Passive Cell Balancing</strong>
+            <span>Hardware design of switched bleed resistors, MOSFET drivers, and thermal dissipation limits.</span>
+          </a>
+          <a class="vl-ref-item" href="https://www.analog.com/en/resources/technical-articles/active-cell-balancing-in-battery-management-systems.html" target="_blank" rel="noopener noreferrer">
+            <strong>Analog Devices &mdash; Active Cell Balancing in Battery Management Systems</strong>
+            <span>Switched-capacitor, inductor-shuttle, and flyback transformer active balancing architectures.</span>
+          </a>
+          <a class="vl-ref-item" href="https://www.nrel.gov/transportation/energy-storage.html" target="_blank" rel="noopener noreferrer">
+            <strong>NREL &mdash; Energy Storage &amp; Battery Management Research</strong>
+            <span>Research articles on EV battery pack control, state estimation, and thermal safety.</span>
+          </a>
+          <a class="vl-ref-item" href="https://www.vlab.co.in/" target="_blank" rel="noopener noreferrer">
+            <strong>Virtual Labs &mdash; Ministry of Education, Government of India</strong>
+            <span>Official Virtual Labs consortium portal for engineering and science remote laboratories.</span>
+          </a>
+        </div>
+
+        <div class="vl-callout-box">
+          <h3>Recommended Textbooks</h3>
+          <ul class="vl-list">
+            <li>Gregory L. Plett, <em>Battery Management Systems, Vol. I &amp; II: Battery Modeling and Equivalent-Circuit Methods</em>, Artech House.</li>
+            <li>Davide Andrea, <em>Battery Management Systems for Large Lithium-Ion Battery Packs</em>, Artech House.</li>
+          </ul>
+        </div>
+
+        <div class="vl-section-footer">
+          <button type="button" class="vl-btn vl-btn-secondary" data-nav-target="posttest">&larr; Previous: Posttest</button>
+          <button type="button" class="vl-btn vl-btn-primary" data-nav-target="feedback">Next: Feedback &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== 8. FEEDBACK ==================== -->
+      <section id="section-feedback" class="vl-section hidden">
+        <h2>Student Feedback</h2>
+        <p>Please rate your experience with this Virtual Lab experiment and share what you observed during the 2D setup and balancing simulation.</p>
+
+        <form id="feedbackForm" class="vl-feedback-form">
+          <div class="vl-form-group">
+            <label for="fbStudentName">Student Name <span class="req">*</span></label>
+            <input type="text" id="fbStudentName" required placeholder="Enter your full name" />
+          </div>
+          <div class="vl-form-group">
+            <label for="fbEmail">Email Address (Optional)</label>
+            <input type="email" id="fbEmail" placeholder="student@institute.edu" />
+          </div>
+          <div class="vl-form-group">
+            <label>Experiment Rating <span class="req">*</span></label>
+            <div id="starRatingContainer" class="vl-stars" role="radiogroup" aria-label="Experiment Rating">
+              <button type="button" class="star-btn active" data-rating="1" aria-label="1 Star">&#9733;</button>
+              <button type="button" class="star-btn active" data-rating="2" aria-label="2 Stars">&#9733;</button>
+              <button type="button" class="star-btn active" data-rating="3" aria-label="3 Stars">&#9733;</button>
+              <button type="button" class="star-btn active" data-rating="4" aria-label="4 Stars">&#9733;</button>
+              <button type="button" class="star-btn active" data-rating="5" aria-label="5 Stars">&#9733;</button>
+              <span id="starRatingLabel" class="vl-star-label">5 / 5 &mdash; Excellent</span>
+            </div>
+            <input type="hidden" id="fbRatingValue" value="5" />
+          </div>
+          <div class="vl-form-group">
+            <label for="fbLearned">Key Learning &amp; Observations <span class="req">*</span></label>
+            <textarea id="fbLearned" rows="3" required placeholder="Describe your observation comparing Passive vs Active cell balancing..."></textarea>
+          </div>
+          <div class="vl-form-group">
+            <label for="fbSuggestions">Suggestions (Optional)</label>
+            <textarea id="fbSuggestions" rows="2" placeholder="Any improvements for the simulator?"></textarea>
+          </div>
+          <div id="fbErrorMsg" class="sim-input-error hidden"></div>
+          <button type="submit" class="vl-btn vl-btn-orange">Submit Feedback</button>
+        </form>
+
+        <div id="feedbackConfirmation" class="vl-score-banner hidden">
+          <div>
+            <strong>Thank You! Your Feedback Has Been Recorded.</strong>
+            <p id="feedbackSummaryDetails"></p>
+            <button type="button" id="submitAnotherFbBtn" class="vl-link-btn">Submit another response</button>
+          </div>
+        </div>
+
+        <div class="vl-section-footer">
+          <button type="button" class="vl-btn vl-btn-secondary" data-nav-target="references">&larr; Previous: References</button>
+          <button type="button" class="vl-btn vl-btn-primary" data-nav-target="aim">Back to Aim</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
